@@ -7,9 +7,9 @@ local TweenService = game:GetService("TweenService")
 local player = game.Players.LocalPlayer
 
 local Pos = Vector3.new(
-    -2165,
-    28,
-    -1020
+    -1440,
+    60,
+     3
 )
 
 local function TweenTP(pos)
