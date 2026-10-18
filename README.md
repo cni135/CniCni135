@@ -1,148 +1,170 @@
--- CHỌN PHE XONG MỚI BAY TỚI GACHA SEA 2
-local player = game.Players.LocalPlayer
-local VirtualInputManager = game:GetService("VirtualInputManager")
-repeat task.wait() until game:IsLoaded()
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Các liên kết mạng xã hội và kênh liên hệ của CNI."
+    />
+    <title>CNI | Các liên kết của tôi</title>
 
-local TweenService = game:GetService("TweenService")
-local player = game.Players.LocalPlayer
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-local Pos = Vector3.new(
-    -1440,
-    60,
-     3
-)
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 18px;
+        font-family: Arial, sans-serif;
+        color: #eef2ff;
+        background:
+          radial-gradient(ellipse at top, #253b70 0%, transparent 55%),
+          #101629;
+      }
 
-local function TweenTP(pos)
-    local char = player.Character
-    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+      main {
+        width: 100%;
+        max-width: 620px;
+        margin: 0 auto;
+      }
 
-    if not hrp then
-        return
-    end
+      header {
+        margin-bottom: 28px;
+        text-align: center;
+      }
 
-    local dist = (hrp.Position - pos).Magnitude
-    local speed = 300
+      h1 {
+        margin: 0;
+        font-size: clamp(38px, 10vw, 58px);
+        letter-spacing: 5px;
+      }
 
-    local tween = TweenService:Create(
-        hrp,
-        TweenInfo.new(
-            dist / speed,
-            Enum.EasingStyle.Linear
-        ),
-        {
-            CFrame = CFrame.new(pos)
+      .username {
+        margin: 10px 0;
+        color: #b8c5e8;
+        font-size: 18px;
+      }
+
+      .intro {
+        max-width: 480px;
+        margin: 16px auto 0;
+        color: #d2daf0;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .links {
+        display: grid;
+        gap: 12px;
+      }
+
+      .link {
+        display: block;
+        padding: 18px 20px;
+        color: #fff;
+        text-decoration: none;
+        background: #1c2946;
+        border: 1px solid #34466e;
+        border-radius: 14px;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .link:hover,
+      .link:focus-visible {
+        transform: translateY(-2px);
+        background: #26395f;
+        border-color: #8aa7ff;
+        outline: none;
+      }
+
+      .link-title {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 19px;
+        font-weight: bold;
+      }
+
+      .link-description {
+        display: block;
+        color: #c1cce6;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      footer {
+        margin-top: 26px;
+        color: #9eaccb;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 28px 14px;
         }
-    )
 
-    tween:Play()
-    tween.Completed:Wait()
-end
+        .link {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
 
--- Đợi chọn phe và spawn nhân vật
-repeat
-    task.wait(1)
-until player.Character
-    and player.Character:FindFirstChild("HumanoidRootPart")
-    and player.Character:FindFirstChild("Humanoid")
-    and player.Character.Humanoid.Health > 0
+  <body>
+    <main>
+      <header>
+        <h1>CNI</h1>
+        <p class="username">@cnibloxfruit</p>
+        <p class="intro">
+          Chào bạn! Đây là nơi tập hợp các kênh của tôi. Hãy chọn một liên kết
+          bên dưới để liên hệ, tham gia cộng đồng hoặc liên hệ trực tiếp.
+        </p>
+      </header>
 
-task.wait(1) -- chờ map load thêm
+      <nav class="links" aria-label="Các liên kết của CNI">
+        <a
+          class="link"
+          href="https://www.youtube.com/@Cnimomto"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="link-title">YouTube</span>
+          <span class="link-description">
+            Xem video và theo dõi các nội dung mới của tôi.
+          </span>
+        </a>
+        <a
+          class="link"
+          href="https://www.facebook.com/share/1AMhU7qKCi/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="link-title">Facebook</span>
+          <span class="link-description">
+            Truy cập trang Facebook của tôi để xem thông tin và cập nhật.
+          </span>
+        </a>
 
-TweenTP(Pos)
+        <a
+          class="link"
+          href="https://zalo.me/0962732430"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="link-title">Zalo — Ưu tiên liên hệ</span>
+          <span class="link-description">
+            Nhắn tin trực tiếp qua Zalo. Đây là kênh liên hệ ưu tiên của tôi.
+          </span>
+        </a>
+      </nav>
 
--- AUTO RANDOM FRUIT
-task.spawn(function()
-    while true do
-        task.wait(0.5)
-
-        pcall(function()
-            game:GetService("ReplicatedStorage")
-                .Remotes
-                .CommF_
-                :InvokeServer("Cousin","Buy")
-        end)
-    end
-end)
-TweenTP(Pos)
--- AUTO RANDOM + AUTO DROP FRUIT
-
-local enabled = true
-
-local gui = Instance.new("ScreenGui")
-gui.Parent = game.CoreGui
-
-local button = Instance.new("TextButton")
-button.Parent = gui
-
-button.Size = UDim2.new(0,170,0,45)
-button.Position = UDim2.new(0,20,0,20)
-
-button.BackgroundColor3 = Color3.fromRGB(30,30,30)
-button.TextColor3 = Color3.fromRGB(255,255,255)
-button.TextSize = 20
-button.Font = Enum.Font.SourceSansBold
-
-button.Text = "AUTO DROP : ON"
-
-button.MouseButton1Click:Connect(function()
-
-    enabled = not enabled
-
-    if enabled then
-        button.Text = "AUTO DROP : ON"
-    else
-        button.Text = "AUTO DROP : OFF"
-    end
-end)
--- =========================
--- AUTO RANDOM FRUIT
--- =========================
-task.spawn(function()
-
-    while true do
-        task.wait(0.5)
-
-        pcall(function()
-
-            game:GetService("ReplicatedStorage")
-            .Remotes.CommF_:InvokeServer(
-                "Cousin",
-                "Buy"
-            )
-
-        end)
-    end
-end)
-
--- =========================
--- AUTO DROP FRUIT
--- =========================
-task.spawn(function()
-
-    while true do
-        task.wait(0.1)
-
-        if enabled then
-
-            pcall(function()
-
-                local char = player.Character
-                if not char then return end
-
-                local tool =
-                    char:FindFirstChildOfClass("Tool")
-
-                if tool
-                and (
-                    string.find(tool.Name:lower(),"fruit")
-                    or string.find(tool.Name:lower(),"quake")
-                    or string.find(tool.Name:lower(),"magma")
-                    or string.find(tool.Name:lower(),"light")
-                ) then
-
-                    tool.Parent = workspace
-                end
-            end)
-        end
-    end
-end)
+      <footer>© CNI</footer>
+    </main>
+  </body>
+</html>
